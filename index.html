@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataGrid Ultra</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="glass-container">
+        <header>
+            <div class="header-titles">
+                <h1>GuinaTable</h1>
+                <p>Edite, filtre e exporte com máxima performance.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button id="installAppBtn" class="btn btn-primary" style="display: none;">
+                    <i data-lucide="download-cloud"></i> Instalar App
+                </button>
+                <button id="themeToggle" class="icon-btn" title="Alternar Tema">
+                    <i data-lucide="moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <div class="actions-left">
+                <input type="file" id="fileInput" accept=".csv, .xlsx" hidden>
+                <label for="fileInput" class="btn btn-primary">
+                    <i data-lucide="upload-cloud"></i> Importar
+                </label>
+                <button id="addRowBtn" class="btn btn-success" disabled>
+                    <i data-lucide="plus"></i> Nova Linha
+                </button>
+                <button id="clearDataBtn" class="btn btn-danger" disabled>
+                    <i data-lucide="trash-2"></i> Limpar Tudo
+                </button>
+            </div>
+            
+            <div class="actions-right">
+                <div class="filter-group">
+                    <select id="columnFilter" disabled>
+                        <option value="all">Aguardando dados...</option>
+                    </select>
+                    <div class="search-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Filtrar conteúdo..." disabled>
+                    </div>
+                </div>
+                <button id="exportBtn" class="btn btn-secondary" disabled>
+                    <i data-lucide="download"></i> Exportar
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr id="tableHeader"></tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+            <div id="emptyState">
+                <i data-lucide="bar-chart-2" class="empty-icon"></i>
+                <p>Nenhum dado na memória. Importe uma planilha para começar.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
